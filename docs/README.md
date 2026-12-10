@@ -36,4 +36,4 @@ The "Download on the App Store" badge is Apple's official artwork and must be us
 
 ---
 
-© 2026 Jonas Hedberg. All rights reserved. RPN 112C is not affiliated with or endorsed by HP Inc. HP, HP-11C, HP-12C and HP-16C are trademarks of their respective owners.
+© 2026 Jonas Hedberg. All rights reserved. RPN 112C is not affiliated with or endorsed by HP Inc. HP, HP-11C and HP-12C are trademarks of their respective owners.
