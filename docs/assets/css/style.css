@@ -126,8 +126,8 @@ strong { color: var(--text); font-weight: 650; }
 .nav-sub small { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 400; margin-top: 1px; }
 .brand, .nav-links a, .nav-more-btn { white-space: nowrap; }
 
-/* With "Also" in the bar, the menu button takes over a little earlier. */
-@media (max-width: 960px) {
+/* With "Also" and the App Store button in the bar, the menu button takes over a little earlier. */
+@media (max-width: 1020px) {
   .nav-toggle { display: inline-flex; }
   .nav-links {
     position: absolute; top: var(--nav-h); left: 0; right: 0;
@@ -161,6 +161,17 @@ strong { color: var(--text); font-weight: 650; }
 .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); border-color: var(--border-strong); }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); }
 .btn-sm { padding: 8px 15px; font-size: 0.88rem; }
+
+/* App Store button in the menu bar: black, Apple-style */
+.nav-cta .btn-store {
+  color: #fff; background: #000; border: 1px solid #a6a6a6; border-radius: 12px;
+  padding: .55em 1.15em .55em .95em; gap: .7em; font-size: 0.9rem; font-weight: 600; text-align: left;
+}
+.nav-cta .btn-store:hover { color: #fff; background: #000; border-color: #fff; }
+.nav-cta .btn-store .icon { width: 1.9em; height: 1.9em; }
+.nav-cta .btn-store span { display: flex; flex-direction: column; line-height: 1.1; }
+.nav-cta .btn-store small { font-size: 0.7rem; font-weight: 500; letter-spacing: .01em; }
+.nav-cta .btn-store b { font-size: 1.3rem; font-weight: 600; letter-spacing: -.01em; }
 
 .badge-link { display: inline-block; border-radius: 12px; transition: transform .15s, filter .2s; }
 .badge-link:hover { transform: translateY(-1px); filter: brightness(1.15); }
