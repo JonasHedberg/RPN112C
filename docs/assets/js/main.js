@@ -21,6 +21,22 @@
     });
   }
 
+  // ---- "Also" menu ----------------------------------------------------------
+  // Opens on click; closes on a second click, a click elsewhere or Escape.
+  var moreBtn = document.querySelector(".nav-more-btn");
+  var moreMenu = document.querySelector(".nav-sub");
+  if (moreBtn && moreMenu) {
+    var setMoreOpen = function (open) {
+      moreMenu.classList.toggle("open", open);
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    moreBtn.addEventListener("click", function () { setMoreOpen(!moreMenu.classList.contains("open")); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".nav-more")) setMoreOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && moreMenu.classList.contains("open")) { setMoreOpen(false); moreBtn.focus(); }
+    });
+  }
+
   // ---- Reveal on scroll -----------------------------------------------------
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
