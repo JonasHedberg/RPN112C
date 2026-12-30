@@ -106,7 +106,28 @@ strong { color: var(--text); font-weight: 650; }
   align-items: center; justify-content: center;
 }
 
-@media (max-width: 900px) {
+/* "Also": a menu of the other calculator apps. */
+.nav-more { position: relative; }
+.nav-more-btn {
+  display: flex; align-items: center; gap: 4px; font: inherit; color: var(--text-2); font-size: 0.92rem; font-weight: 500;
+  padding: 8px 10px 8px 12px; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
+  transition: color .2s, background .2s;
+}
+.nav-more-btn:hover, .nav-more-btn[aria-expanded="true"] { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.nav-more-btn .icon { width: 14px; height: 14px; transform: rotate(90deg); transition: transform .15s; }
+.nav-more-btn[aria-expanded="true"] .icon { transform: rotate(-90deg); }
+.nav-sub {
+  position: absolute; top: calc(100% + 8px); right: 0; min-width: 230px; margin: 0; padding: 6px; list-style: none;
+  background: rgba(20, 22, 26, 0.98); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow); display: none;
+}
+.nav-sub.open { display: block; }
+.nav-sub a { display: block; border-radius: 10px; padding: 9px 12px; color: var(--text); }
+.nav-sub small { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 400; margin-top: 1px; }
+.brand, .nav-links a, .nav-more-btn { white-space: nowrap; }
+
+/* With "Also" in the bar, the menu button takes over a little earlier. */
+@media (max-width: 960px) {
   .nav-toggle { display: inline-flex; }
   .nav-links {
     position: absolute; top: var(--nav-h); left: 0; right: 0;
@@ -114,9 +135,14 @@ strong { color: var(--text); font-weight: 650; }
     background: rgba(10, 11, 13, 0.97); border-bottom: 1px solid var(--border);
     display: none;
   }
-  .nav-links.open { display: flex; }
+  .nav-links.open { display: flex; max-height: calc(100vh - var(--nav-h)); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; }
   .nav-links a { padding: 12px 14px; font-size: 1.02rem; border-radius: 12px; }
   .nav-cta { margin: 8px 0 0; }
+  /* In the phone menu, the other apps are listed under Also, always shown. */
+  .nav-more-btn { width: 100%; padding: 12px 14px; border-radius: 12px; font-size: 1.02rem; pointer-events: none; }
+  .nav-more-btn .icon { display: none; }
+  .nav-sub { display: block; position: static; min-width: 0; padding: 0 0 0 14px; background: none; border: 0; box-shadow: none; }
+  .nav-sub a { padding: 9px 14px; }
 }
 
 /* ---------- Buttons ---------- */
